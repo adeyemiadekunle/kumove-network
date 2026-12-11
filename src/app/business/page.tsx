@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { KumoveConnectDialog } from '@/components/site/KumoveConnectDialog';
 
 export const metadata: Metadata = {
   title: 'Kumove for business',
@@ -54,11 +55,11 @@ export default function BusinessPage() {
               Give customers delivery and collection choices that feel as thoughtful as the products they came for. Kumove handles the moving parts from dispatch to doorstep for retailers, brands and marketplaces.
             </p>
             <div className="mt-8">
-              <Button asChild size="lg" className="rounded-full px-5 py-4 text-sm font-bold shadow-md hover:shadow-lg transition-all">
-                <a href="mailto:hello@kumove.city?subject=Business%20partnership">
-                  Talk to the business team <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
+              <KumoveConnectDialog
+                defaultRole="business"
+                buttonLabel="Talk to the business team"
+                testId="button-business-connect"
+              />
             </div>
           </div>
           <div className="opportunity-panel audience-panel">

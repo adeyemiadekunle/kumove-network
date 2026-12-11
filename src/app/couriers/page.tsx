@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { KumoveConnectDialog } from '@/components/site/KumoveConnectDialog';
 
 export const metadata: Metadata = {
   title: 'KuCourier',
@@ -54,11 +55,11 @@ export default function CouriersPage() {
               See the route, the pay and the distance before you accept. Kumove gives independent couriers the visibility and support to turn city time into dependable income.
             </p>
             <div className="mt-8">
-              <Button asChild size="lg" className="rounded-full px-5 py-4 text-sm font-bold shadow-md hover:shadow-lg transition-all">
-                <a href="mailto:hello@kumove.city?subject=KuCourier%20interest">
-                  Join KuCourier <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
+              <KumoveConnectDialog
+                defaultRole="courier"
+                buttonLabel="Join KuCourier"
+                testId="button-courier-connect"
+              />
             </div>
           </div>
           <div className="opportunity-panel audience-panel">

@@ -194,6 +194,25 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <section className="section section-tinted">
+        <div className="container-wide cta-band">
+          <div>
+            <span className="section-index">03 / Start moving</span>
+            <h2>Built to meet the moment after &ldquo;go&rdquo;.</h2>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg" className="rounded-full px-5 py-4 text-sm font-bold shadow-md hover:shadow-lg transition-all">
+              <Link href="/track">
+                Track a delivery <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="rounded-full px-5 py-4 text-sm font-bold transition-all">
+              <Link href="/about">Explore Kunemi</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
     </SiteFrame>
   );
 }

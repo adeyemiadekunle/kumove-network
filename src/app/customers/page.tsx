@@ -134,6 +134,20 @@ export default function CustomersPage() {
           </div>
         </div>
       </section>
+
+      <section className="section section-tinted">
+        <div className="container-wide cta-band">
+          <div>
+            <span className="section-index">Next on the route</span>
+            <h2>Follow every handoff in plain language.</h2>
+          </div>
+          <Button asChild size="lg" className="rounded-full px-5 py-4 text-sm font-bold shadow-md hover:shadow-lg transition-all w-fit">
+            <Link href="/track">
+              Track a delivery <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+      </section>
     </SiteFrame>
   );
 }

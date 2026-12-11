@@ -1,11 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import { MapPin, Route as RouteIcon, ShieldCheck } from 'lucide-react';
 import { SiteFrame } from '@/components/site/SiteFrame';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-// import { LagosNetworkMap } from '@/components/site/LagosNetworkMap';
+import { LagosNetworkMap } from '@/components/site/LagosNetworkMap';
 import {
   Accordion,
   AccordionContent,
@@ -54,7 +55,37 @@ const principles = [
   },
 ];
 
+const movementSteps = [
+  {
+    name: 'Postcode',
+    detail:
+      'Every shipment begins with a structured Nigerian postcode segment and landmark access note so drivers never guess the street.',
+  },
+  {
+    name: 'Sorting engine',
+    detail:
+      'Kunemi groups nearby parcels by corridor, vehicle capacity and time window before a single rider leaves the hub.',
+  },
+  {
+    name: 'KuStops',
+    detail:
+      'Trusted neighbourhood shops hold parcels for flexible local drop-off and pickup, eliminating missed-door repeat trips.',
+  },
+  {
+    name: 'KuCourier / KuDriver',
+    detail:
+      'Linehaul KuDrivers move consolidated batches across bridges and corridors while KuCouriers complete the final street leg.',
+  },
+  {
+    name: 'Delivery evidence',
+    detail:
+      'Every handoff logs actor identity, GPS coordinates, timestamp and recipient OTP so businesses and customers see real proof.',
+  },
+];
+
 export default function AboutClient() {
+  const [selectedStep, setSelectedStep] = useState(0);
+
   return (
     <SiteFrame>
       <section className="page-hero section-tinted" aria-labelledby="about-heading">
@@ -64,6 +95,10 @@ export default function AboutClient() {
             <h1 id="about-heading" className="page-title">
               A city that<br /><em>moves together.</em>
             </h1>
+            <p className="page-copy mt-4">
+              Kumove is the delivery product people experience. Kunemi is the postcode-native operating system
+              underneath it — turning addresses into routes, routes into handoffs and handoffs into trust.
+            </p>
           </div>
 
           {/* Hero Responsive Image */}
@@ -81,11 +116,6 @@ export default function AboutClient() {
               People / Place / Progress
             </Badge>
           </div>
-
-          <p className="page-copy">
-            Kumove is the delivery product people experience. Kunemi is the postcode-native operating system
-            underneath it — turning addresses into routes, routes into handoffs and handoffs into trust.
-          </p>
         </div>
       </section>
 
@@ -100,8 +130,8 @@ export default function AboutClient() {
             </p>
           </div>
 
-          {/* Principles Banner Image */}
-          {/* <LagosNetworkMap className="about-route-map" /> */}
+          {/* Interactive Lagos Route Map */}
+          <LagosNetworkMap className="about-route-map" />
 
           {/* Principle Cards leveraging shadcn Card */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
@@ -140,14 +170,30 @@ export default function AboutClient() {
               <h2 className="page-title page-title-light">
                 Address.<br />Sort.<br /><em>Move.</em>
               </h2>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[hsl(var(--primary-foreground)/0.72)]">
+                {movementSteps[selectedStep].detail}
+              </p>
             </div>
             <div className="architecture-flow">
-              {['Postcode', 'Sorting engine', 'KuStops', 'KuCourier / KuDriver', 'Delivery evidence'].map((item, index) => (
-                <div className="architecture-step" key={item}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <strong>{item}</strong>
-                </div>
-              ))}
+              {movementSteps.map((item, index) => {
+                const isActive = index === selectedStep;
+                return (
+                  <button
+                    type="button"
+                    key={item.name}
+                    onClick={() => setSelectedStep(index)}
+                    className={`architecture-step w-full text-left cursor-pointer border-x-0 border-t-0 bg-transparent ${
+                      isActive ? 'bg-[hsl(var(--primary-foreground)/0.08)] !pl-5' : ''
+                    }`}
+                    aria-pressed={isActive}
+                  >
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <strong className={isActive ? 'text-[hsl(var(--accent))]' : ''}>
+                      {item.name}
+                    </strong>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { KumoveConnectDialog } from '@/components/site/KumoveConnectDialog';
 
 export const metadata: Metadata = {
   title: 'KuStops',
@@ -54,11 +55,11 @@ export default function KuStopsPage() {
               Become the friendly face between a parcel and its front door. KuStops make delivery more flexible for neighbors and bring useful footfall to the places that give a street its character.
             </p>
             <div className="mt-8">
-              <Button asChild size="lg" className="rounded-full px-5 py-4 text-sm font-bold shadow-md hover:shadow-lg transition-all">
-                <a href="mailto:hello@kumove.city?subject=KuStops%20interest">
-                  Become a KuStop <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
+              <KumoveConnectDialog
+                defaultRole="kustop"
+                buttonLabel="Become a KuStop"
+                testId="button-kustop-connect"
+              />
             </div>
           </div>
           <div className="opportunity-panel audience-panel">

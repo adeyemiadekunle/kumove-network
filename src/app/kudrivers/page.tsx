@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { KumoveConnectDialog } from '@/components/site/KumoveConnectDialog';
 
 export const metadata: Metadata = {
   title: 'KuDriver',
@@ -54,11 +55,11 @@ export default function KuDriversPage() {
               Put good planning behind every shift. Kumove builds denser, cleaner routes for owner-drivers who know the best delivery is the one that does not need to be repeated.
             </p>
             <div className="mt-8">
-              <Button asChild size="lg" className="rounded-full px-5 py-4 text-sm font-bold shadow-md hover:shadow-lg transition-all">
-                <a href="mailto:hello@kumove.city?subject=KuDriver%20interest">
-                  Join KuDriver <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
+              <KumoveConnectDialog
+                defaultRole="driver"
+                buttonLabel="Join KuDriver"
+                testId="button-driver-connect"
+              />
             </div>
           </div>
           <div className="opportunity-panel audience-panel">
