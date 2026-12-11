@@ -211,8 +211,8 @@
 .route-step p { margin: 0; color: hsl(var(--muted-foreground)); font-size: 13px; line-height: 1.55; }
 
 .service-grid { display: grid; gap: 18px; }
-.service-card { position: relative; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; padding: 26px; border: 1px solid hsl(var(--border)); border-radius: 22px; background: hsl(var(--card)); box-shadow: var(--shadow-sm); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-.service-card > div:first-child { padding-top: 8px; }
+.service-card { position: relative; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; border: 1px solid hsl(var(--border)); border-radius: 22px; background: hsl(var(--card)); box-shadow: var(--shadow-sm); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.service-card > div:first-child { padding: 10px 6px 14px; }
 .service-card:hover { transform: translateY(-6px); border-color: hsl(var(--secondary)); box-shadow: var(--shadow-md); }
 .service-card.featured { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); border-color: transparent; }
 .service-card.featured::after { content: ''; position: absolute; inset: 0; border-radius: 22px; pointer-events: none; background: radial-gradient(circle at 30% 80%, hsl(var(--accent)/.2) 0%, transparent 55%); }
@@ -220,7 +220,7 @@
 .service-icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: hsl(var(--muted)); color: hsl(var(--secondary)); transition: transform .2s ease, background .2s ease; }
 .service-card:hover .service-icon { transform: scale(1.1); }
 .featured .service-icon { background: hsl(var(--secondary-foreground) / .15); color: hsl(var(--secondary-foreground)); }
-.service-kicker { color: hsl(var(--muted-foreground)); font: 10px var(--app-font-mono); text-transform: uppercase; letter-spacing: .12em; }
+.service-kicker { margin-top: 16px; color: hsl(var(--muted-foreground)); font: 10px var(--app-font-mono); text-transform: uppercase; letter-spacing: .12em; }
 .service-card h3 { margin: 17px 0 9px; font: 700 25px/1 var(--app-font-serif); letter-spacing: -.05em; }
 .service-card p { max-width: 310px; margin: 0; color: hsl(var(--muted-foreground)); font-size: 14px; line-height: 1.55; }
 .service-arrow { align-self: flex-end; display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 50%; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); transition: transform .22s ease; }
